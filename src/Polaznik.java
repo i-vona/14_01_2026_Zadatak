@@ -9,12 +9,14 @@ public class Polaznik {
         this.email = email;
     }
 
-    public String ispisPolaznika() {
-        return "Ime: " + ime + ", Prezime: " + prezime + ", E-mail: " + email;
-    }
-
     public String getEmail() {
         return email;
     }
 
+    @Override
+    public String toString() {
+        return "Ime: " + ime +
+                ", Prezime: " + prezime +
+                ", E-mail: " + email;
+    }
 }

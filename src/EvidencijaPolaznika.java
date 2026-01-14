@@ -11,80 +11,94 @@ Omogući pretraživanje polaznika po e-mail adresi.
 Za rješavanje koristite klasu ArrayList
 */
 
-
 import java.util.ArrayList;
 import java.util.Scanner;
 
 public class EvidencijaPolaznika {
+    private static ArrayList<Polaznik> polaznici = new ArrayList<>();
+    private static Scanner scanner = new Scanner(System.in);
+
     static void main() {
-        ArrayList<Polaznik> polaznici = new ArrayList<>();
-        Scanner scanner = new Scanner(System.in);
         int izbor;
 
         do {
-            System.out.println("\n--- IZBORNIK ---");
-            System.out.println("1. Unos novog polaznika");
-            System.out.println("2. Ispis svih polaznika");
-            System.out.println("3. Pretraga po e-mailu");
-            System.out.println("0. Izlaz");
-            System.out.print("Odabir: ");
-
-            izbor = Integer.parseInt(scanner.nextLine());
+            ispisiIzbornik();
+            izbor = ucitajIzbor();
 
             switch (izbor) {
-                case 1: // unos novih polaznika (ime, prezime, e-mail)
-                    System.out.print("Unesi ime: ");
-                    String ime = scanner.nextLine();
-
-                    System.out.print("Unesi prezime: ");
-                    String prezime = scanner.nextLine();
-
-                    System.out.print("Unesi e-mail: ");
-                    String email = scanner.nextLine();
-
-                    polaznici.add(new Polaznik(ime, prezime, email));
-                    System.out.println("Polaznik uspješno dodan.");
+                case 1:
+                    dodajPolaznika();
                     break;
-
-                case 2: // ispis svih polaznika na tečaju
-                    if (polaznici.isEmpty()) {
-                        System.out.println("Nema unesenih polaznika.");
-                    } else {
-                        for (Polaznik p : polaznici) {
-                            System.out.println(p.ispisPolaznika());
-                        }
-                    }
+                case 2:
+                    ispisiPolaznike();
                     break;
-
-                case 3: // pretraživanje polaznika po e-mail adresi
-                    System.out.print("Unesi e-mail za pretragu: ");
-                    String trazeniEmail = scanner.nextLine();
-                    boolean pronaden = false;
-
-                    for (Polaznik p : polaznici) {
-                        if (p.getEmail().equals(trazeniEmail)) {
-                            System.out.println("Pronađen polaznik:");
-                            System.out.println(p.ispisPolaznika());
-                            pronaden = true;
-                            break;
-                        }
-                    }
-
-                    if (!pronaden) {
-                        System.out.println("Polaznik s tim e-mailom ne postoji.");
-                    }
+                case 3:
+                    pretraziPoEmailu();
                     break;
-
                 case 0:
                     System.out.println("Izlaz iz programa.");
                     break;
-
                 default:
                     System.out.println("Neispravan odabir.");
             }
-
         } while (izbor != 0);
+    }
 
-        scanner.close();
+    private static void ispisiIzbornik() {
+        System.out.println("\n--- IZBORNIK ---");
+        System.out.println("1. Unos novog polaznika");
+        System.out.println("2. Ispis svih polaznika");
+        System.out.println("3. Pretraga po e-mailu");
+        System.out.println("0. Izlaz");
+    }
+
+    private static int ucitajIzbor() {
+        while (true) {
+            System.out.print("Odabir: ");
+            try {
+                return Integer.parseInt(scanner.nextLine());
+            } catch (NumberFormatException e) {
+                System.out.println("Unesite broj!");
+            }
+        }
+    }
+
+    private static void dodajPolaznika() {
+        String ime = ucitajTekst("Unesi ime: ");
+        String prezime = ucitajTekst("Unesi prezime: ");
+        String email = ucitajTekst("Unesi e-mail: ");
+
+        polaznici.add(new Polaznik(ime, prezime, email));
+        System.out.println("Polaznik uspješno dodan.");
+    }
+
+    private static void ispisiPolaznike() {
+        if (polaznici.isEmpty()) {
+            System.out.println("Nema unesenih polaznika.");
+            return;
+        }
+
+        for (Polaznik p : polaznici) {
+            System.out.println(p);
+        }
+    }
+
+    private static void pretraziPoEmailu() {
+        String trazeniEmail = ucitajTekst("Unesi e-mail za pretragu: ");
+
+        for (Polaznik p : polaznici) {
+            if (p.getEmail().equals(trazeniEmail)) {
+                System.out.println("Pronađen polaznik:");
+                System.out.println(p);
+                return;
+            }
+        }
+
+        System.out.println("Polaznik s tim e-mailom ne postoji.");
+    }
+
+    private static String ucitajTekst(String poruka) {
+        System.out.println(poruka);
+        return scanner.nextLine();
     }
 }
