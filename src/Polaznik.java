@@ -13,16 +13,6 @@ public class Polaznik {
         return "Ime: " + ime + ", Prezime: " + prezime + ", E-mail: " + email;
     }
 
-    // Getters
-
-    public String getIme() {
-        return ime;
-    }
-
-    public String getPrezime() {
-        return prezime;
-    }
-
     public String getEmail() {
         return email;
     }
